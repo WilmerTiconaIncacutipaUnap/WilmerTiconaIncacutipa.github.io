@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad I - Trabajos | EST334</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23e74c3c;stop-opacity:1" /><stop offset="100%" style="stop-color:%23c0392b;stop-opacity:1" /></linearGradient></defs><rect width="1000" height="1000" fill="url(%23grad)"/><g fill="rgba(255,255,255,0.05)"><circle cx="200" cy="200" r="100"/><circle cx="800" cy="300" r="150"/></g></svg>') center/cover no-repeat;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .unit-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .unit-subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb {
+            background: rgba(231, 76, 60, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+        }
+
+        .breadcrumb a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .trabajos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .trabajo-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(231, 76, 60, 0.1);
+        }
+
+        .trabajo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(231, 76, 60, 0.15);
+        }
+
+        .trabajo-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .trabajo-fecha {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .trabajo-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .trabajo-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .trabajo-content {
+            padding: 2rem;
+        }
+
+        .archivo-preview {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border: 2px dashed rgba(231, 76, 60, 0.2);
+            text-align: center;
+        }
+
+        .preview-icon {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .preview-text {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-code {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 2px dashed rgba(231, 76, 60, 0.3);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-text {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .unit-title {
+                font-size: 2rem;
+            }
+
+            .trabajos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo-img">I</div>
+                <span style="font-weight: 600;">Unidad I</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../Index_principal.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="../unidad1/index_unid1.html" class="active"><i class="fas fa-chart-bar"></i> Unidad I</a></li>
+                <li><a href="../unidad 2/index_und2.html"><i class="fas fa-map"></i> Unidad II</a></li>
+                <li><a href="../#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Section -->
+        <section class="header-section fade-in" style="position: relative;">
+            <div class="breadcrumb">
+                <i class="fas fa-home"></i> 
+                <a href="../">Inicio</a> / 
+                <span><strong>Unidad I</strong></span>
+            </div>
+            
+            <h1 class="unit-title">
+                <i class="fas fa-chart-area"></i> Unidad I
+            </h1>
+            <p class="unit-subtitle">Trabajos de Análisis Espacial y Geoestadística</p>
+        </section>
+
+        <!-- Trabajos Container -->
+        <section class="trabajos-container">
+            
+            <div class="trabajo-card fade-in">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">10 Sept 2025</div>
+                    <h3 class="trabajo-title">Posicionamiento de Información</h3>
+                    <p class="trabajo-description">Pocisionamiento de una variable en la region de puno</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="preview-text">
+                            Visualización de mapas y análisis estadístico espacial
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/CODIGO_DE_RSTUDIO.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </a>
+                        <a href="trabajos/MAPEO DE DATOS DEL BD DEL 2014_VARIABLE (REGION) PUNO.R" class="btn btn-code" target="_blank">
+                            <i class="fab fa-r-project"></i> Código R
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="trabajo-card fade-in">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">16 Sept 2025</div>
+                    <h3 class="trabajo-title">Muestreo Bootstrap</h3>
+                    <p class="trabajo-description">Escribe un fragmento de código que realice el muestreo por bootstrap considerando principios de aleatoriedad</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="preview-text">
+                            Visualización de mapas y análisis estadístico espacial
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/boostrap (1).pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </a>
+                        <a href="trabajos/SCRIPT-DE-METODO-BOOSTRAP.pdf" class="btn btn-code" target="_blank">
+                            <i class="fab fa-r-project"></i> Código R
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo: Trabajo de Mapeo de Parcelas -->
+            <div class="trabajo-card fade-in">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">17 Sep 2025</div>
+                    <h3 class="trabajo-title">Gaussian Random Fields</h3>
+                    <p class="trabajo-description">Analisis de una variable con el metodo de Gaussian Random</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="preview-text">
+                            Visualización de mapas y análisis estadístico espacial
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/MODEL_GAUSSIAN.html" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </a>
+                        <a href="trabajos/MODEL GAUSSIAN.R" class="btn btn-code" target="_blank">
+                            <i class="fab fa-r-project"></i> Código R
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Estado vacío (se mostrará si no hay trabajos) -->
+        <!-- 
+        <div class="empty-state fade-in">
+            <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3 class="empty-title">Próximamente</h3>
+            <p class="empty-text">Los trabajos de la Unidad I se irán agregando aquí</p>
+        </div>
+        -->
+
+    </div>
+
+    <script>
+        // Animaciones al cargar
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Efectos hover en botones
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.05)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
