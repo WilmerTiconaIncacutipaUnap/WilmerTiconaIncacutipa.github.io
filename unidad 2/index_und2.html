@@ -5,8 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unidad II - Trabajos | EST334</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --code-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --accent-purple: #667eea;
+            --accent-pink: #f5576c;
+            --accent-cyan: #00f2fe;
+            --accent-green: #43e97b;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a8a8b3;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,19 +31,66 @@
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            color: #2c3e50;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2327ae60;stop-opacity:1" /><stop offset="100%" style="stop-color:%23229954;stop-opacity:1" /></linearGradient></defs><rect width="1000" height="1000" fill="url(%23grad)"/><g fill="rgba(255,255,255,0.05)"><circle cx="200" cy="200" r="100"/><circle cx="800" cy="300" r="150"/></g></svg>') center/cover no-repeat;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(102, 126, 234, 0.03) 2px, rgba(102, 126, 234, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(102, 126, 234, 0.03) 2px, rgba(102, 126, 234, 0.03) 4px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating particles effect */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.3;
+            }
         }
 
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 26, 46, 0.95);
             backdrop-filter: blur(20px);
-            padding: 1rem 0;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 1.2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             position: sticky;
             top: 0;
             z-index: 1000;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.2);
         }
 
         .navbar::before {
@@ -37,12 +99,12 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #27ae60, #229954);
+            height: 3px;
+            background: var(--primary-gradient);
         }
 
         .nav-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -53,58 +115,112 @@
         .logo-section {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 1.2rem;
         }
 
         .logo-img {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #27ae60, #229954);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 1rem;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #2c3e50;
+            color: var(--text-primary);
             font-weight: 500;
-            padding: 0.7rem 1.2rem;
-            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.95rem;
         }
 
-        .nav-links a:hover, .nav-links a.active {
-            background: linear-gradient(135deg, #27ae60, #229954);
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
             color: white;
             transform: translateY(-2px);
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
+            position: relative;
+            z-index: 1;
         }
 
         .header-section {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 26, 46, 0.8);
             backdrop-filter: blur(20px);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
             margin-bottom: 3rem;
             text-align: center;
             position: relative;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            overflow: hidden;
         }
 
         .header-section::before {
@@ -114,187 +230,316 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #27ae60, #229954);
-            border-radius: 20px 20px 0 0;
+            background: var(--primary-gradient);
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
         }
 
         .unit-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #27ae60, #229954);
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .unit-title i {
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 1rem;
         }
 
         .unit-subtitle {
-            font-size: 1.1rem;
-            color: #7f8c8d;
-            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
         }
 
         .breadcrumb {
-            background: rgba(39, 174, 96, 0.1);
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            margin-bottom: 1.5rem;
+            background: rgba(102, 126, 234, 0.15);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            margin-bottom: 2rem;
             display: inline-block;
-            border: 1px solid rgba(39, 174, 96, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
         }
 
         .breadcrumb a {
-            color: #27ae60;
+            color: var(--accent-cyan);
             text-decoration: none;
             font-weight: 500;
+            transition: all 0.3s ease;
         }
 
         .breadcrumb a:hover {
-            text-decoration: underline;
+            color: white;
         }
 
         .trabajos-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 2.5rem;
             margin: 2rem 0;
         }
 
         .trabajo-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 26, 46, 0.8);
             backdrop-filter: blur(20px);
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
             overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(39, 174, 96, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            position: relative;
+        }
+
+        .trabajo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
         }
 
         .trabajo-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 60px rgba(39, 174, 96, 0.15);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+            border-color: var(--accent-purple);
+        }
+
+        .trabajo-card:hover::before {
+            opacity: 0.03;
         }
 
         .trabajo-header {
-            background: linear-gradient(135deg, #27ae60, #229954);
+            background: var(--primary-gradient);
             color: white;
-            padding: 1.5rem;
+            padding: 2rem;
             position: relative;
+            z-index: 1;
         }
 
         .trabajo-fecha {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
+            top: 1.5rem;
+            right: 1.5rem;
             background: rgba(255, 255, 255, 0.2);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
             backdrop-filter: blur(10px);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .trabajo-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
         }
 
         .trabajo-description {
-            font-size: 0.9rem;
-            opacity: 0.9;
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
         }
 
         .trabajo-content {
-            padding: 2rem;
+            padding: 2.5rem;
+            position: relative;
+            z-index: 1;
         }
 
         .archivo-preview {
-            background: rgba(248, 249, 250, 0.8);
-            padding: 1.5rem;
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            border: 2px dashed rgba(39, 174, 96, 0.2);
+            background: rgba(102, 126, 234, 0.08);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px dashed rgba(102, 126, 234, 0.3);
             text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .archivo-preview:hover {
+            background: rgba(102, 126, 234, 0.12);
+            border-color: var(--accent-purple);
         }
 
         .preview-icon {
-            font-size: 3rem;
-            color: #27ae60;
+            font-size: 3.5rem;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .preview-text {
-            color: #7f8c8d;
-            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         .download-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
+            padding: 1rem 2rem;
+            border-radius: 16px;
             text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
         }
 
         .btn-pdf {
-            background: linear-gradient(135deg, #27ae60, #229954);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
-            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            box-shadow: 0 8px 24px rgba(245, 87, 108, 0.4);
         }
 
         .btn-code {
-            background: linear-gradient(135deg, #3498db, #2980b9);
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
-            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 242, 254, 0.4);
         }
 
         .btn-python {
-            background: linear-gradient(135deg, #f39c12, #d68910);
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
             color: white;
-            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+            box-shadow: 0 8px 24px rgba(67, 233, 123, 0.4);
         }
 
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
         }
 
         .empty-state {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 26, 46, 0.8);
             backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 3rem;
+            border-radius: 24px;
+            padding: 4rem;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-            border: 2px dashed rgba(39, 174, 96, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+            margin-top: 3rem;
         }
 
         .empty-icon {
-            font-size: 4rem;
-            color: #bdc3c7;
-            margin-bottom: 1rem;
+            font-size: 5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .empty-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
         }
 
         .empty-text {
-            color: #7f8c8d;
-            font-size: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Stats badge */
+        .stats-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(67, 233, 123, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-green);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+            margin-top: 1rem;
         }
 
         @media (max-width: 768px) {
@@ -317,111 +562,303 @@
             .container {
                 padding: 1rem;
             }
+
+            .header-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .trabajo-content {
+                padding: 1.5rem;
+            }
         }
 
         .fade-in {
-            animation: fadeInUp 0.6s ease-out;
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
+        /* Code-style decorations */
+        .code-decoration {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Glowing effect on hover */
+        .glow {
+            position: relative;
+        }
+
+        .glow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.4) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow:hover::after {
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
+    <!-- Particles effect -->
+    <script>
+        for(let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo-section">
                 <div class="logo-img">II</div>
-                <span style="font-weight: 600;">Unidad II</span>
+                <span class="logo-text">Unidad II <span class="code-decoration">{ EST334 }</span></span>
             </div>
             <ul class="nav-links">
-                <li><a href="../Index_principal.html"><i class="fas fa-home"></i> Inicio</a></li>
-                <li><a href="../unidad1/index_unid1.html"><i class="fas fa-chart-bar"></i> Unidad I</a></li>
-                <li><a href="../unidad 2/index_und2.html" class="active"><i class="fas fa-map"></i> Unidad II</a></li>
-                <li><a href="../#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                <li><a href="../Index_principal.html" class="glow"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="../unidad1/index_unid1.html" class="glow"><i class="fas fa-chart-bar"></i> Unidad I</a></li>
+                <li><a href="../unidad 2/index_und2.html" class="active glow"><i class="fas fa-map"></i> Unidad II</a></li>
+                <li><a href="../#contacto" class="glow"><i class="fas fa-envelope"></i> Contacto</a></li>
             </ul>
         </div>
     </nav>
 
     <div class="container">
         <!-- Header Section -->
-        <section class="header-section fade-in" style="position: relative;">
+        <section class="header-section fade-in">
             <div class="breadcrumb">
-                <i class="fas fa-home"></i> 
-                <a href="../">Inicio</a> / 
-                <span><strong>Unidad II</strong></span>
+                <i class="fas fa-terminal"></i> 
+                <a href="..//Index_principal.html">/Inicio</a> / 
+                <span><strong>Unidad_II</strong></span>
             </div>
             
             <h1 class="unit-title">
                 <i class="fas fa-map-marked-alt"></i> Unidad II
             </h1>
-            <p class="unit-subtitle">Trabajos de Interpolación y Modelado Kriging</p>
+            <p class="unit-subtitle">Análisis Geoestadístico y Modelado de Datos Espaciales</p>
+            
+            <div class="stats-badge">
+                <i class="fas fa-code-branch"></i>
+                <span>6 trabajos completados</span>
+            </div>
         </section>
 
         <!-- Trabajos Container -->
         <section class="trabajos-container">
-            
-            <!-- Ejemplo: Placeholder para futuros trabajos -->
-            <!-- 
-            <div class="trabajo-card fade-in">
+            <div class="trabajo-card fade-in" style="animation-delay: 0.1s">
                 <div class="trabajo-header">
-                    <div class="trabajo-fecha">DD MMM 2025</div>
-                    <h3 class="trabajo-title">Nombre de tu Trabajo</h3>
-                    <p class="trabajo-description">Descripción del trabajo de interpolación</p>
+                    <div class="trabajo-fecha">23.10.2025</div>
+                    <h3 class="trabajo-title">Resumen de Lectura</h3>
+                    <p class="trabajo-description">Métodos geoestadísticos aplicados</p>
                 </div>
                 
                 <div class="trabajo-content">
                     <div class="archivo-preview">
                         <div class="preview-icon">
-                            <i class="fas fa-chart-line"></i>
+                            <i class="fas fa-book-reader"></i>
                         </div>
                         <div class="preview-text">
-                            Descripción del contenido del trabajo
+                            Análisis manuscrito sobre metodologías geoestadísticas contemporáneas y sus aplicaciones en datos espaciales
                         </div>
                     </div>
 
                     <div class="download-buttons">
-                        <a href="trabajos/tu-trabajo.pdf" class="btn btn-pdf" target="_blank">
-                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        <a href="trabajos/RESUMEN DE LOS ARTICULOS.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Ver PDF</span>
                         </a>
                         <a href="trabajos/tu-trabajo.R" class="btn btn-code" target="_blank">
-                            <i class="fab fa-r-project"></i> Código R
-                        </a>
-                        <a href="trabajos/tu-trabajo.py" class="btn btn-python" target="_blank">
-                            <i class="fab fa-python"></i> Python
+                            <i class="fab fa-r-project"></i>
+                            <span>Código R</span>
                         </a>
                     </div>
                 </div>
             </div>
-            -->
+            
+            <div class="trabajo-card fade-in" style="animation-delay: 0.2s">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">28.10.2025</div>
+                    <h3 class="trabajo-title">Evidencia QGIS</h3>
+                    <p class="trabajo-description">Instalación y configuración del entorno</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="preview-text">
+                            Documentación del proceso de instalación de QGIS para análisis geoespacial y creación de mapas interactivos basados en datos
+                        </div>
+                    </div>
 
+                    <div class="download-buttons">
+                        <a href="trabajos/EVIDENCI DEL QGIS.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Ver PDF</span>
+                        </a>
+                        <a href="trabajos/https://qgis.org/resources/installation-guide" class="btn btn-python" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Guía Instalación</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trabajo-card fade-in" style="animation-delay: 0.3s">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">10.11.2025</div>
+                    <h3 class="trabajo-title">Geometrías Espaciales</h3>
+                    <p class="trabajo-description">Polígonos, puntos y líneas en QGIS</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-draw-polygon"></i>
+                        </div>
+                        <div class="preview-text">
+                            Prácticas de digitalización y creación de elementos vectoriales en formato Shapefile usando QGIS
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/Practica_QGIS.zip" class="btn btn-code" target="_blank">
+                            <i class="fas fa-file-archive"></i>
+                            <span>Descargar ZIP</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trabajo-card fade-in" style="animation-delay: 0.4s">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">03.12.2025</div>
+                    <h3 class="trabajo-title">Puno - Conectividad</h3>
+                    <p class="trabajo-description">Análisis de cobertura digital regional</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="preview-text">
+                            Mapas de calor generados con datos de conectividad de Puno, visualización de densidad y patrones espaciales
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/CONECTIVIDAD.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Ver PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trabajo-card fade-in" style="animation-delay: 0.5s">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">05.12.2025</div>
+                    <h3 class="trabajo-title">Brecha Digital Nacional</h3>
+                    <p class="trabajo-description">Problemática de conectividad en Puno</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <div class="preview-text">
+                            Análisis geoespacial de la brecha digital en telecomunicaciones móviles, mapeo de zonas críticas de cobertura
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/MAPEO DE DATOS.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Mapeo</span>
+                        </a>
+                        <a href="trabajos/Análisis Geoespacial de la Brecha Digital- Cobertura de Telecomunicaciones Móviles en Perú_WILMER.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Análisis</span>
+                        </a>
+                        <a href="trabajos/COBERTURA SOLO PUNO.pdf" class="btn btn-pdf" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Cobertura</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trabajo-card fade-in" style="animation-delay: 0.6s">
+                <div class="trabajo-header">
+                    <div class="trabajo-fecha">22.12.2025</div>
+                    <h3 class="trabajo-title">Artículo Final</h3>
+                    <p class="trabajo-description">Análisis estadístico con imágenes UAV</p>
+                </div>
+                
+                <div class="trabajo-content">
+                    <div class="archivo-preview">
+                        <div class="preview-icon">
+                            <i class="fas fa-drone"></i>
+                        </div>
+                        <div class="preview-text">
+                            Investigación científica en cultivos de alfalfa en Jachocco-Ilave usando fotogrametría con drones y técnicas geoestadísticas
+                        </div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <a href="trabajos/Investigacion_ilave_ articulo.pdf" class="btn btn-python" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Ver Artículo</span>
+                        </a>    
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <!-- Estado vacío (se mostrará mientras no hay trabajos) -->
-        <div class="empty-state fade-in">
+        <!-- Estado vacío -->
+        <div class="empty-state fade-in" style="animation-delay: 0.7s; display: none;">
             <div class="empty-icon">
-                <i class="fas fa-hourglass-half"></i>
+                <i class="fas fa-code"></i>
             </div>
             <h3 class="empty-title">Próximamente</h3>
-            <p class="empty-text">Los trabajos de la Unidad II se irán agregando durante el desarrollo del curso</p>
+            <p class="empty-text">Nuevos trabajos en desarrollo para la Unidad II</p>
         </div>
-
     </div>
 
     <script>
-        // Animaciones al cargar
+        // Animaciones mejoradas
         const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
@@ -433,21 +870,63 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.fade-in').forEach(el => {
+        document.querySelectorAll('.fade-in').forEach((el, index) => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'all 0.6s ease-out';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${index * 0.1}s`;
             observer.observe(el);
         });
 
-        // Efectos hover en botones
+        // Efectos mejorados en botones
         document.querySelectorAll('.btn').forEach(button => {
             button.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-2px) scale(1.05)';
+                this.style.transform = 'translateY(-3px) scale(1.05)';
             });
             
             button.addEventListener('mouseleave', function() {
                 this.style.transform = 'translateY(0) scale(1)';
+            });
+
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(255,255,255,0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.left = e.offsetX + 'px';
+                ripple.style.top = e.offsetY + 'px';
+                
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Añadir animación de ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(15);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
         });
     </script>
